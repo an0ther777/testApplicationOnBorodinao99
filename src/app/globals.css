@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #252525;
+  --bg-panel: #2d2d2d;
+  --bg-card: #363636;
+  --accent-green: #1a4d2e;
+  --accent-orange: #ff9900;
+  --text-muted: #a3a3a3;
+  --timer-normal: #ffcc33;
+}
+
+@theme inline {
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-buy-blink,
+  .timer-urgent,
+  .price-reveal-pop {
+    animation: none !important;
+  }
+}
+
+/* Мигание / «шиммер» оранжевой кнопки — без перехода страницы */
+@keyframes buy-blink {
+  0%,
+  100% {
+    filter: brightness(1);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.35);
+  }
+  50% {
+    filter: brightness(1.18);
+    box-shadow:
+      0 0 0 3px rgb(255 153 0 / 0.65),
+      0 14px 28px rgb(0 0 0 / 0.45);
+  }
+}
+
+.btn-buy-blink {
+  animation: buy-blink 1.25s ease-in-out infinite;
+}
+
+@keyframes timer-blink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+.timer-urgent {
+  animation: timer-blink 0.85s ease-in-out infinite;
+}
+
+@keyframes price-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.price-reveal-pop {
+  animation: price-pop-in 0.55s ease-out both;
+}
+
+/* Кастомный чекбокс */
+.checkbox-tariff {
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.35rem;
+  border: 2px solid rgb(255 255 255 / 0.35);
+  background: rgb(0 0 0 / 0.2);
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.checkbox-tariff:checked {
+  border-color: var(--accent-orange);
+  background-color: var(--accent-orange);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8l3 3 7-7' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 0.85rem;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.checkbox-tariff:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}
