@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Тарифы — тестовое задание (Frontend)
 
-## Getting Started
+Страница выбора тарифов: тёмная вёрстка в духе макета, данные с API, таймер акции, оформление с проверкой чекбокса.
 
-First, run the development server:
+## Стек
+
+- **Next.js** 16 (App Router), **React** 19, **TypeScript**
+- **Tailwind CSS** v4
+
+## Запуск
+
+Требуется **Node.js** (рекомендуется LTS).
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Откройте [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Сборка и прод-режим:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+Линт:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Если в PowerShell команда `npm run build` не находит `next`, используйте `npx next build` или `npx next dev`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Поведение и функции
 
-## Deploy on Vercel
+- **Тарифы** подгружаются с `https://t-core.fit-hub.pro/Test/GetTariffs`. Дублирующий маршрут приложения: **`GET /api/tariffs`** (прокси при необходимости).
+- **Подписи и фиксированные цены для UI** заданы вручную под макет в [`src/lib/tariffsDisplay.ts`](src/lib/tariffsDisplay.ts). Поле **`id`** для каждой строки берётся из ответа API по порядку (при нехватке данных — локальные `local-tariff-N`).
+- **Таймер** в закреплённой шапке: **2 минуты**; при остатке **≤ 30 с** — мигание и красный цвет. После окончания скрываются скидочные цены, остаётся полная стоимость (`full_price`) с анимацией смены блока.
+- **Выбор тарифа** — визуальное выделение; по умолчанию выбран тариф с `is_best: true` (в ручной сетке это «Навсегда»).
+- **«Купить»** — без навигации; без отмеченного согласия — подсветка чекбокса и `alert`; при успехе — `alert` с названием тарифа и суммой (учёт акции / окончания таймера).
+- Процент скидки считается в [`src/lib/discount.ts`](src/lib/discount.ts).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Структура (важное)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Путь | Назначение |
+|------|------------|
+| `src/app/page.tsx` | Серверная загрузка тарифов, рендер клиента |
+| `src/app/api/tariffs/route.ts` | Прокси к внешнему API |
+| `src/components/tariffs/TariffsClient.tsx` | UI, таймер, карточки, форма |
+| `src/lib/tariffsDisplay.ts` | Ручные подписи и цены + склейка с `id` из API |
+| `src/app/globals.css` | Тема, анимации кнопки/таймера, стили чекбокса |
+
+## Изображение в блоке героя
+
+Используется внешнее фото (Unsplash). Домен для `next/image` указан в [`next.config.ts`](next.config.ts) в `images.remotePatterns`. Чтобы подставить свой файл — положите его в `public/` и замените URL в константе `HERO_IMAGE` в `TariffsClient.tsx`.
+
+## Лицензия и назначение
+
+Приватный учебный/тестовый проект.
